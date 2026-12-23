@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERIDIAN One — A Lamp, Shot Like a Film · Concept by Zulfiqar Ali</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171310;--bone:#f2ead9;--amber:#e8a33d;--ember:#c75b2a;--line:rgba(242,234,217,.22);--serif:Fraunces,Georgia,serif;--sans:Archivo,Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--sans)}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.sprockets{position:fixed;top:0;bottom:0;width:34px;z-index:5;background-image:radial-gradient(circle at 50% 14px,var(--bone) 5px,transparent 6px);background-size:34px 44px;opacity:.28;pointer-events:none}
+.sp-l{left:0}.sp-r{right:0}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 56px;mix-blend-mode:difference}
+.logo{font-weight:900;letter-spacing:.34em;font-size:13px}.logo b{color:var(--amber)}
+header nav{display:flex;gap:26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+header a{text-decoration:none}header a:hover{color:var(--amber)}
+#tc{font-family:var(--mono);font-size:12px;color:var(--amber)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas#film{position:absolute;inset:0;width:100%;height:100%}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 46%,transparent 34%,rgba(10,8,6,.78) 100%);pointer-events:none}
+.hero-copy{position:absolute;left:7vw;bottom:9vh;max-width:620px;z-index:2}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,8.4vw,124px);line-height:.94;margin:14px 0}
+h1 em{font-style:italic;color:var(--amber)}
+.hero-copy p{font-size:17px;line-height:1.65;color:rgba(242,234,217,.82);max-width:46ch}
+.cta{display:inline-block;margin-top:18px;background:var(--amber);color:var(--ink);font-weight:700;padding:15px 26px;text-decoration:none;border-radius:2px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cta:hover{transform:translateY(-3px)}
+.frame-no{position:absolute;right:7vw;top:16vh;text-align:right;font-family:var(--mono);z-index:2}
+.frame-no b{display:block;font-family:var(--serif);font-size:clamp(44px,6vw,84px);font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(242,234,217,.55)}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;z-index:2}
+.chapters{position:relative;z-index:2}
+.chapter{min-height:92svh;display:flex;align-items:center;padding:10vh 7vw;pointer-events:none}
+.chapter .card{pointer-events:auto;max-width:430px;background:rgba(23,19,16,.82);border:1px solid var(--line);padding:34px;backdrop-filter:blur(6px)}
+.chapter:nth-child(even){justify-content:flex-end}
+.chapter h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.02;margin:10px 0}
+.chapter p{line-height:1.7;color:rgba(242,234,217,.8)}
+.spec{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;font-family:var(--mono);font-size:12px}
+.spec b{color:var(--amber)}
+section.solid{position:relative;z-index:3;background:var(--bone);color:var(--ink);padding:110px 7vw}
+section.solid .kicker{color:var(--ember)}
+h2.big{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,84px);line-height:.98;margin:14px 0 8px}
+.config{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:44px;align-items:start}
+.viewbox{background:var(--ink);aspect-ratio:4/3;position:relative;overflow:hidden}
+.viewbox canvas{width:100%;height:100%;display:block}
+.viewtag{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.opt{margin-bottom:30px}.opt h3{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 12px}
+.swatches{display:flex;gap:12px}
+.sw{border:1px solid rgba(23,19,16,.35);background:none;padding:10px 14px;display:flex;align-items:center;gap:9px;border-radius:2px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.sw:hover{transform:translateY(-2px)}.sw[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.dot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+input[type=range]{width:100%;accent-color:var(--ember)}
+.readout{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;margin-top:6px}
+.price{border-top:2px solid var(--ink);padding-top:18px;display:flex;justify-content:space-between;align-items:end}
+.price b{font-family:var(--serif);font-size:52px;font-weight:300}
+.price span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.reserve{width:100%;margin-top:18px;background:var(--ink);color:var(--bone);border:0;padding:17px;font-weight:700;border-radius:2px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.reserve:hover{transform:translateY(-2px)}
+section.dark{position:relative;z-index:3;background:var(--ink);padding:110px 7vw}
+.wait{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+form label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:22px 0 8px}
+form input,form select{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--bone);padding:12px 2px;font:inherit}
+form select option{color:var(--ink)}
+form input:focus,form select:focus{outline:0;border-color:var(--amber)}
+.err{color:#ff9a7a;font-size:13px;min-height:18px;margin-top:8px}
+.queue{border:1px solid var(--line);padding:30px}
+.queue .num{font-family:var(--serif);font-size:84px;font-weight:300;color:var(--amber);line-height:1}
+.analytics{margin-top:70px;border-top:1px solid var(--line);padding-top:36px}
+.sim{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);padding:4px 9px;border-radius:99px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:28px}
+.bar{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.bar b{display:block;font-family:var(--serif);font-size:42px;font-weight:300;letter-spacing:0;margin:6px 0}
+.track{height:5px;background:rgba(242,234,217,.15)}.fill{height:100%;background:var(--amber);transform-origin:left;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+footer{position:relative;z-index:3;background:var(--ink);border-top:1px solid var(--line);padding:44px 7vw;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:rgba(242,234,217,.75)}
+footer a{color:var(--amber)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){header{padding:16px 44px}header nav{display:none}.sprockets{width:22px}.hero-copy{left:36px;right:36px;bottom:12vh}.frame-no{display:none}.chapter{padding:8vh 36px}.config,.wait{grid-template-columns:1fr}.bars{grid-template-columns:1fr 1fr}section.solid,section.dark{padding:76px 36px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<div class="sprockets sp-l"></div><div class="sprockets sp-r"></div>
+<header><div class="logo">MERIDIAN<b>·</b>ONE</div><nav><a href="#story">The film</a><a href="#configure">Configure</a><a href="#waitlist">Waitlist</a></nav><div id="tc">TC 00:00:00:00</div></header>
+
+<div class="stage" id="stage">
+<canvas id="film" aria-label="Animated film frame of the Meridian One lamp"></canvas>
+<div class="vignette"></div>
+<div class="frame-no"><span class="kicker">Frame</span><b id="frameNo">001</b><span class="kicker" id="chapterName">Cold open</span></div>
+<div class="hero-copy">
+<div class="kicker">A product launch, shot like a film</div>
+<h1>Light,<br><em>directed.</em></h1>
+<p>Meridian One is a counterweighted desk lamp that follows the sun across your room. Scroll — you are the projectionist. Every frame below is drawn live, in your browser.</p>
+<a class="cta" href="#configure">Configure yours — from $640</a>
+</div>
+<div class="scrollcue">Scroll to roll film ↓</div>
+</div>
+
+<main class="chapters" id="story">
+<article class="chapter"><div class="card reveal"><div class="kicker">Scene 01 — The arm</div><h2>It leans where you lean.</h2><p>A brass counterweight cancels the arm's own mass, so a fingertip moves two kilos of machined aluminium — and it stays, mid-air, exactly where you leave it.</p><div class="spec"><span>Reach</span><b>840 mm</b></div><div class="spec"><span>Drift after 24 h</span><b>0.0 mm</b></div></div></article>
+<article class="chapter"><div class="card reveal"><div class="kicker">Scene 02 — The light</div><h2>2700K at dawn. 4000K at deadline.</h2><p>The head reads the room and retunes itself through the day. No app, no menu — one knurled dial, and the light obeys.</p><div class="spec"><span>Colour rendering</span><b>CRI 97</b></div><div class="spec"><span>Flicker</span><b>None. Ever.</b></div></div></article>
+<article class="chapter"><div class="card reveal"><div class="kicker">Scene 03 — The base</div><h2>Heavy enough to mean it.</h2><p>Cast iron, felted underneath, with a wireless charging well milled into the top face. Your phone rests where the light lands.</p><div class="spec"><span>Mass</span><b>4.2 kg</b></div><div class="spec"><span>Charging</span><b>15 W Qi2</b></div></div></article>
+</main>
+
+<section class="solid" id="configure">
+<div class="kicker">Interactive configurator — live</div>
+<h2 class="big">Cast your Meridian.</h2>
+<p style="max-width:56ch;line-height:1.7">Finish, arm angle and colour temperature update the product in real time. This is the same configurator pattern a real launch would ship — try every combination.</p>
+<div class="config">
+<div class="viewbox"><canvas id="product"></canvas><div class="viewtag" id="viewTag">Brass · 38° · 3000K</div></div>
+<div>
+<div class="opt"><h3>Finish</h3><div class="swatches" id="finishes">
+<button class="sw" data-f="brass" data-price="640" aria-pressed="true"><span class="dot" style="background:#c9973f"></span>Brass</button>
+<button class="sw" data-f="graphite" data-price="590" aria-pressed="false"><span class="dot" style="background:#3a3a3c"></span>Graphite</button>
+<button class="sw" data-f="bone" data-price="610" aria-pressed="false"><span class="dot" style="background:#e8dfca"></span>Bone</button>
+</div></div>
+<div class="opt"><h3>Arm angle</h3><input type="range" id="angle" min="8" max="72" value="38" aria-label="Arm angle in degrees"><div class="readout"><span>Upright</span><b id="angleOut">38°</b><span>Leaning in</span></div></div>
+<div class="opt"><h3>Colour temperature</h3><input type="range" id="temp" min="2400" max="4500" step="100" value="3000" aria-label="Colour temperature in Kelvin"><div class="readout"><span>2400K candle</span><b id="tempOut">3000K</b><span>4500K noon</span></div></div>
+<div class="opt"><h3>Extras</h3><div class="swatches">
+<button class="sw" id="extraCharge" aria-pressed="false">Qi2 charging well +$60</button>
+<button class="sw" id="extraCable" aria-pressed="false">Braided cable +$25</button>
+</div></div>
+<div class="price"><span>Total · ships March</span><b id="total">$640</b></div>
+<button class="reserve" id="reserveBtn">Reserve this build →</button>
+</div></div>
+</section>
+
+<section class="dark" id="waitlist">
+<div class="wait">
+<div>
+<div class="kicker">Waitlist &amp; private demo</div>
+<h2 class="big" style="color:var(--bone)">First run:<br>500 lamps.</h2>
+<p style="line-height:1.7;color:rgba(242,234,217,.8);max-width:48ch">Join the waitlist or book a 20-minute live demo. Concept demonstration — submitting shows the full flow, nothing is sent or stored.</p>
+<form id="wlForm" novalidate>
+<label for="name">Your name</label><input id="name" autocomplete="name" placeholder="Ada Lovelace">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="ada@studio.com">
+<label for="kind">I want</label><select id="kind"><option>Waitlist — first run</option><option>Private live demo (20 min)</option><option>Studio / bulk order</option></select>
+<div class="err" id="err" role="alert"></div>
+<button class="cta" type="submit" style="border:0">Join the first run</button>
+</form>
+</div>
+<div class="queue">
+<div class="kicker">Your place in line</div>
+<div class="num" id="queueNum">—</div>
+<p id="queueMsg" style="line-height:1.7;color:rgba(242,234,217,.8)">Configure a lamp above and join the waitlist. Your build, price and queue position appear here instantly.</p>
+<div class="spec"><span>Build</span><b id="qBuild">Brass · 38° · 3000K</b></div>
+<div class="spec"><span>Price locked</span><b id="qPrice">$640</b></div>
+<div class="spec"><span>Deposit due today</span><b>$0</b></div>
+</div>
+</div>
+
+<div class="analytics">
+<span class="sim">Simulated analytics — concept demo</span>
+<div class="bars">
+<div class="bar">Film completion<b id="aFilm">0%</b><div class="track"><div class="fill" id="fFilm" style="transform:scaleX(0)"></div></div></div>
+<div class="bar">Configurations tried<b id="aCfg">0</b><div class="track"><div class="fill" id="fCfg" style="transform:scaleX(0)"></div></div></div>
+<div class="bar">Waitlist joins (sim.)<b id="aJoin">1,284</b><div class="track"><div class="fill" style="transform:scaleX(.64)"></div></div></div>
+<div class="bar">Demo bookings (sim.)<b id="aDemo">312</b><div class="track"><div class="fill" style="transform:scaleX(.39)"></div></div></div>
+</div>
+<p style="font-family:var(--mono);font-size:11px;opacity:.6;margin-top:18px">Launch analytics are simulated for this concept. Film completion and configurations update from your real interactions on this page.</p>
+</div>
+</section>
+
+<footer>
+<div><b style="color:var(--bone)">MERIDIAN One</b> — fictional product, real build.<br>Concept launch site by <a href="https://zulfiqarali.tech">Zulfiqar Ali</a>, Faisalabad — working worldwide.</div>
+<div>Want a launch like this?<br><a href="mailto:contact.zulfi3402135@icloud.com?subject=Product%20launch%20site">contact.zulfi3402135@icloud.com</a></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const state={finish:'brass',base:640,angle:38,temp:3000,charge:false,cable:false,cfg:0,joined:false};
+const FINISH={brass:['#c9973f','#8a6420'],graphite:['#55565a','#262628'],bone:['#e8dfca','#b3a888']};
+function tempColor(k){const t=(k-2400)/2100;const r=255,g=Math.round(150+t*95),b=Math.round(70+t*165);return`rgb(${r},${g},${b})`}
+function drawLamp(ctx,w,h,angle,temp,finish,glow){
+ ctx.clearRect(0,0,w,h);
+ const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#241c14');g.addColorStop(1,'#100d0a');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ const bx=w*.34,by=h*.86,rad=angle*Math.PI/180,L=h*.62;
+ const jx=bx+Math.sin(rad)*L*.55,jy=by-Math.cos(rad)*L*.55;
+ const hx=jx+Math.sin(rad+.5)*L*.5,hy=jy-Math.cos(rad+.5)*L*.5;
+ // light cone
+ const cone=ctx.createRadialGradient(hx,hy,10,hx+60,by,h*.75);
+ cone.addColorStop(0,tempColor(temp).replace('rgb','rgba').replace(')',`,${.55*glow})`));cone.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=cone;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx-h*.34,by);ctx.lineTo(hx+h*.52,by);ctx.closePath();ctx.fill();
+ // desk line + pool
+ ctx.fillStyle='rgba(242,234,217,.14)';ctx.fillRect(0,by,w,2);
+ ctx.fillStyle=tempColor(temp).replace('rgb','rgba').replace(')',`,${.28*glow})`);
+ ctx.beginPath();ctx.ellipse(hx+40,by+8,h*.3,14,0,0,7);ctx.fill();
+ const[c1,c2]=FINISH[finish];
+ ctx.lineCap='round';
+ ctx.strokeStyle=c2;ctx.lineWidth=Math.max(7,h*.016);
+ ctx.beginPath();ctx.moveTo(bx,by-8);ctx.lineTo(jx,jy);ctx.lineTo(hx,hy);ctx.stroke();
+ ctx.strokeStyle=c1;ctx.lineWidth=Math.max(3,h*.007);
+ ctx.beginPath();ctx.moveTo(bx,by-10);ctx.lineTo(jx,jy-2);ctx.lineTo(hx,hy-2);ctx.stroke();
+ // joints + counterweight
+ ctx.fillStyle=c1;[[bx,by-10],[jx,jy]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,h*.022,0,7);ctx.fill()});
+ ctx.beginPath();ctx.arc(bx-Math.sin(rad)*h*.045,by-h*.075,h*.02,0,7);ctx.fill();
+ // base
+ ctx.fillStyle=c2;ctx.beginPath();ctx.ellipse(bx,by,Math.min(h*.085,w*.07),h*.022,0,0,7);ctx.fill();
+ ctx.fillStyle=c1;ctx.beginPath();ctx.ellipse(bx,by-6,Math.min(h*.085,w*.07),h*.02,0,0,7);ctx.fill();
+ if(state.charge){ctx.strokeStyle=tempColor(temp);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(bx,by-8,h*.05,h*.012,0,0,7);ctx.stroke()}
+ // shade
+ ctx.save();ctx.translate(hx,hy);ctx.rotate(rad+.5);
+ ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(-h*.055,h*.02);ctx.lineTo(h*.055,h*.02);ctx.lineTo(h*.03,-h*.085);ctx.lineTo(-h*.03,-h*.085);ctx.closePath();ctx.fill();
+ ctx.fillStyle=tempColor(temp);ctx.beginPath();ctx.ellipse(0,h*.02,h*.055,h*.016,0,0,7);ctx.fill();
+ ctx.restore();
+ // grain
+ ctx.fillStyle='rgba(242,234,217,.05)';
+ for(let i=0;i<130;i++)ctx.fillRect(Math.random()*w,Math.random()*h,1.4,1.4);
+}
+// hero film: scroll scrubs angle/temp/frame
+const film=$('film'),fx=film.getContext('2d');
+let filmP=0;
+function sizeFilm(){const d=Math.min(devicePixelRatio||1,2);film.width=innerWidth*d;film.height=innerHeight*d}
+function renderFilm(){
+ const p=filmP,angle=14+p*52,temp=2600+Math.round(p*1500/100)*100;
+ drawLamp(fx,film.width,film.height,angle,temp,state.finish,.75+p*.45);
+ const frame=Math.round(1+p*239);
+ $('frameNo').textContent=String(frame).padStart(3,'0');
+ $('chapterName').textContent=p<.18?'Cold open':p<.48?'Scene 01 — The arm':p<.76?'Scene 02 — The light':'Scene 03 — The base';
+ const s=Math.floor(p*96),ff=Math.floor((p*96%1)*24);
+ $('tc').textContent=`TC 00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+ $('aFilm').textContent=Math.round(p*100)+'%';
+ $('fFilm').style.transform=`scaleX(${p})`;
+}
+function onScroll(){
+ const story=$('story'),total=story.offsetTop+story.offsetHeight-innerHeight;
+ filmP=Math.min(1,Math.max(0,scrollY/Math.max(1,total)));
+ renderFilm();
+}
+addEventListener('resize',()=>{sizeFilm();onScroll();drawProduct()});
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+sizeFilm();
+// configurator
+const prod=$('product'),px=prod.getContext('2d');
+function drawProduct(){
+ const r=prod.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+ prod.width=r.width*d;prod.height=r.height*d;
+ drawLamp(px,prod.width,prod.height,state.angle,state.temp,state.finish,1);
+ const label=`${state.finish[0].toUpperCase()+state.finish.slice(1)} · ${state.angle}° · ${state.temp}K`;
+ $('viewTag').textContent=label;$('qBuild').textContent=label;
+ const total=state.base+(state.charge?60:0)+(state.cable?25:0);
+ $('total').textContent='$'+total;$('qPrice').textContent='$'+total;
+}
+function bump(){state.cfg++;$('aCfg').textContent=state.cfg;$('fCfg').style.transform=`scaleX(${Math.min(1,state.cfg/12)})`}
+$('finishes').addEventListener('click',e=>{
+ const b=e.target.closest('.sw');if(!b)return;
+ document.querySelectorAll('#finishes .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ state.finish=b.dataset.f;state.base=+b.dataset.price;bump();drawProduct();renderFilm();
+});
+$('angle').addEventListener('input',e=>{state.angle=+e.target.value;$('angleOut').textContent=state.angle+'°';drawProduct()});
+$('angle').addEventListener('change',bump);
+$('temp').addEventListener('input',e=>{state.temp=+e.target.value;$('tempOut').textContent=state.temp+'K';drawProduct()});
+$('temp').addEventListener('change',bump);
+[['extraCharge','charge'],['extraCable','cable']].forEach(([id,key])=>{
+ $(id).addEventListener('click',()=>{state[key]=!state[key];$(id).setAttribute('aria-pressed',state[key]);bump();drawProduct()});
+});
+$('reserveBtn').addEventListener('click',()=>{
+ document.querySelector('#waitlist').scrollIntoView({behavior:'smooth'});
+ $('queueMsg').textContent='Build reserved in this demo. Add your name and email to claim your queue position.';
+ setTimeout(()=>$('name').focus(),650);
+});
+$('wlForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),email=$('email').value.trim();
+ if(name.length<2){$('err').textContent='Please add your name.';$('name').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('err').textContent='That email does not look complete.';$('email').focus();return}
+ $('err').textContent='';
+ if(!state.joined){state.joined=true;$('aJoin').textContent='1,285'}
+ const pos=1285;
+ $('queueNum').textContent='#'+pos.toLocaleString();
+ $('queueMsg').innerHTML=`<b style="color:var(--bone)">${name.split(' ')[0]}, you are in.</b> ${$('kind').value} — confirmation would go to ${email}. Concept demo: nothing was sent or stored.`;
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+drawProduct();onScroll();
+</script></body></html>
